@@ -1,0 +1,122 @@
+{
+    "navbar": {
+        "about": "About Us",
+        "services": "Services",
+        "news": "News",
+        "contacts": "Contact",
+        "login": "Login"
+    },
+    "hero": {
+        "title_start": "Shaping the Future of",
+        "title_highlight": "Crypto Industry",
+        "title_end": "in Kyrgyzstan",
+        "subtitle": "Uniting virtual asset market leaders to create a secure, transparent, and innovative ecosystem. Education, compliance, and advocacy."
+    },
+    "about": {
+        "title_start": "Unified Voice of",
+        "title_highlight": "Market Professionals",
+        "p1": "The Association (AURVA) is the first professional organization in the KR uniting licensed operators, mining companies, and blockchain developers.",
+        "p2": "With the adoption of the \"On Virtual Assets\" law and the launch of the state crypto exchange, we ensure dialogue between business and regulators, helping to implement international AML/KYC standards.",
+        "list1": "Interaction with the National Bank and State Financial Supervision",
+        "list2": "Development of self-regulation standards",
+        "list3": "Implementation of digital public services on blockchain"
+    },
+    "services": {
+        "title": "Comprehensive Member Support",
+        "subtitle": "Providing tools and knowledge for legal crypto business operations in Kyrgyzstan.",
+        "all_services": "All Services",
+        "details": "Details",
+        "s1_title": "Education & Certification",
+        "s1_desc": "Courses for compliance officers, lawyers, and accountants. Training on FATF standards and national legislation.",
+        "s2_title": "Legal Support",
+        "s2_desc": "Consultations on obtaining VASP licenses. Audit of internal policies and assistance in preparing reports for the regulator.",
+        "s3_title": "Networking & Events",
+        "s3_desc": "Access to a closed community, participation in Decentral Asia Forum, direct contacts with partners and investors."
+    },
+    "membership": {
+        "title": "Become a Member",
+        "subtitle": "Choose the right participation format to grow your business.",
+        "tier1_title": "Individual",
+        "tier1_price": "$500",
+        "tier1_period": "/ year",
+        "tier1_desc": "For experts, lawyers, and consultants.",
+        "tier1_features": [
+            "Access to knowledge base",
+            "Participation in meetups",
+            "Newsletters"
+        ],
+        "tier2_title": "Corporate",
+        "tier2_price": "$5,000",
+        "tier2_period": "/ year",
+        "tier2_desc": "For crypto exchanges, exchangers, and miners.",
+        "tier2_tag": "Popular",
+        "tier2_features": [
+            "Voting rights in the Association",
+            "Direct dialogue with the regulator",
+            "Up to 50% discount on training"
+        ],
+        "tier3_title": "Associate",
+        "tier3_price": "$2,000",
+        "tier3_period": "/ year",
+        "tier3_desc": "For startups and related industries.",
+        "tier3_features": [
+            "Participation in working groups",
+            "Licensing consultations",
+            "Access to market analytics"
+        ],
+        "apply": "Apply Now",
+        "partner": "Become a Partner"
+    },
+    "partners": {
+        "title": "Our Members and Partners"
+    },
+    "contact": {
+        "title": "Have Questions?",
+        "email_placeholder": "Your Email",
+        "message_placeholder": "Your Question",
+        "address": "Bishkek, 132 Toktogul St.",
+        "working_hours": "Working Hours",
+        "weekdays": "Mon - Fri: 09:00 - 18:00",
+        "weekends": "Sat - Sun: Closed"
+    },
+    "footer": {
+        "desc": "Uniting crypto market professionals in Kyrgyzstan.",
+        "links": "Links",
+        "socials": "Socials",
+        "rights": "© 2025 AURVA. All rights reserved.",
+        "dev": "Developed by:"
+    },
+    "login": {
+        "title": "Login",
+        "subtitle": "Log in to manage your subscription and access materials.",
+        "password": "Password",
+        "forgot": "Forgot password?",
+        "submit": "Sign In",
+        "no_account": "No account?",
+        "register": "Become a Member",
+        "hint": "Unified login for administrators and association members.",
+        "dev_tools": "Dev Tools: Quick Login"
+    },
+    "news": {
+        "title": "News & Events",
+        "all_news": "All News",
+        "item1_title": "New Amendments to \"Virtual Assets\" Law Adopted",
+        "item1_desc": "Jogorku Kenesh approved new requirements for crypto exchange authorized capital and AML procedures.",
+        "item1_cat": "Legislation",
+        "item2_title": "Decentral Asia Forum 2025: Results",
+        "item2_desc": "Over 500 participants discussed the prospects of implementing the USDKG national stablecoin.",
+        "item2_cat": "Event",
+        "item3_title": "Start of \"AML/KYC for Crypto Exchangers\" Course",
+        "item3_desc": "Registration open for the 5th stream of the certification program for VASP employees.",
+        "item3_cat": "Education",
+        "item4_title": "Launch of Blockchain Registry Pilot Project",
+        "item4_desc": "State Financial Supervision together with AURVA tests a transaction registration system based on distributed ledger.",
+        "item4_cat": "Technology",
+        "item5_title": "Memorandum of Cooperation with Binance",
+        "item5_desc": "Agreement signed to develop Web3 educational programs for university students.",
+        "item5_cat": "Partnership",
+        "item6_title": "Q3 Market Analytics",
+        "item6_desc": "Trading volume on licensed platforms increased by 45% compared to last year.",
+        "item6_cat": "Report"
+    }
+}

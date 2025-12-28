@@ -1,0 +1,795 @@
+<html lang="ru" class="scroll-smooth dark"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АУРВА | Ассоциация Участников Рынка Виртуальных Активов Кыргызстана</title>
+    <meta name="description" content="Ассоциация Участников Рынка Виртуальных Активов (АУРВА). Формируем будущее крипто-индустрии Кыргызстана.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config Override via Style -->
+    <style>
+        :root {
+            /* Light Mode Defaults */
+            --bg-body: #F8FAFC;
+            --text-main: #475569;
+            --text-heading: #0F172A;
+            --text-muted: #64748B;
+            --border-color: rgba(0, 0, 0, 0.08);
+            
+            /* Glass Light */
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(0, 0, 0, 0.06);
+            --glass-card-bg: rgba(255, 255, 255, 0.6);
+            --glass-card-hover: rgba(255, 255, 255, 0.9);
+            
+            --font-sans: 'Inter', sans-serif;
+            --font-display: 'Montserrat', sans-serif;
+        }
+
+        .dark {
+            /* Dark Mode Overrides */
+            --bg-body: #050810;
+            --text-main: #E2E8F0;
+            --text-heading: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-color: rgba(255, 255, 255, 0.08);
+
+            /* Glass Dark */
+            --glass-bg: rgba(5, 8, 16, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-card-bg: rgba(5, 8, 16, 0.6);
+            --glass-card-hover: rgba(5, 8, 16, 0.75);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            color: var(--text-heading);
+        }
+
+        p {
+            color: var(--text-main);
+        }
+        
+        .text-muted {
+            color: var(--text-muted);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.5);
+            border-radius: 3px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .glass-card {
+            background: var(--glass-card-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 188, 212, 0.3);
+            transform: translateY(-2px);
+            background: var(--glass-card-hover);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-gradient-cyan {
+            background: linear-gradient(to right, #00BCD4, #4DD0E1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .text-gradient-gold {
+            background: linear-gradient(to right, #FFC107, #FFE082);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Checkbox */
+        .custom-checkbox {
+            appearance: none;
+            background-color: transparent;
+            border: 1px solid var(--text-muted);
+            border-radius: 4px;
+            width: 1.25rem;
+            height: 1.25rem;
+            display: grid;
+            place-content: center;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .custom-checkbox::before {
+            content: "";
+            width: 0.65em;
+            height: 0.65em;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em #00BCD4;
+            transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+        .custom-checkbox:checked::before {
+            transform: scale(1);
+        }
+        .custom-checkbox:checked {
+            border-color: #00BCD4;
+            background-color: rgba(0, 188, 212, 0.1);
+        }
+
+        /* Button Glow */
+        .btn-glow {
+            position: relative;
+        }
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 9999px;
+            background: linear-gradient(45deg, #00BCD4, #1A237E);
+            z-index: -1;
+            filter: blur(12px);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .btn-glow:hover::before {
+            opacity: 0.6;
+        }
+
+        /* Theme Toggle Transition */
+        .theme-transition * {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-900 relative">
+
+    <!-- Backgrounds -->
+    <div class="fixed top-0 left-0 w-full h-full -z-50 pointer-events-none">
+        
+        <!-- Unicorn Studio (Visible in Dark Mode) -->
+        <div class="absolute w-full h-full left-0 top-0 transition-opacity duration-700 opacity-0 dark:opacity-100">
+            <div data-us-project="1bY8o6HVTI1oxJxuCJEG" class="w-full h-full"></div>
+            <!-- Dark Overlay -->
+            <div class="absolute inset-0 bg-[#050810]/70 backdrop-blur-[1px]"></div>
+        </div>
+
+        <!-- Light Mode Background (Visible in Light Mode) -->
+        <div class="absolute inset-0 bg-slate-50 transition-opacity duration-700 opacity-100 dark:opacity-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-100/40 via-slate-50 to-slate-50"></div>
+        
+        <!-- Ambient Light Orbs for Light Mode -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-cyan-200/20 rounded-full blur-[100px] opacity-100 dark:opacity-0 transition-opacity duration-700"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-200/20 rounded-full blur-[100px] opacity-100 dark:opacity-0 transition-opacity duration-700"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 glass border-b-0">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="flex text-sm font-bold text-white tracking-tighter bg-gradient-to-br from-[#1A237E] to-[#00BCD4] w-8 h-8 rounded shadow-[0_0_15px_rgba(0,188,212,0.3)] items-center justify-center">
+                    A
+                </div>
+                <span class="font-semibold tracking-tight text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">АУРВА</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#about" class="hover:text-cyan-600 dark:hover:text-white transition-colors">О нас</a>
+                <a href="#services" class="hover:text-cyan-600 dark:hover:text-white transition-colors">Услуги</a>
+                <a href="#membership" class="hover:text-cyan-600 dark:hover:text-white transition-colors">Членство</a>
+                <a href="#news" class="hover:text-cyan-600 dark:hover:text-white transition-colors">Новости</a>
+                <a href="#contacts" class="hover:text-cyan-600 dark:hover:text-white transition-colors">Контакты</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Toggle Theme">
+                    <!-- Sun Icon (Show in Dark) -->
+                    <svg class="hidden dark:block w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                    <!-- Moon Icon (Show in Light) -->
+                    <svg class="block dark:hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                </button>
+
+                <button class="hidden md:flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 bg-white/50 dark:bg-white/5 text-xs font-medium text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors backdrop-blur-md shadow-sm dark:shadow-none">
+                    <span class="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-400 animate-pulse"></span>
+                    Личный кабинет
+                </button>
+                <button class="md:hidden text-slate-700 dark:text-white" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:menu"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16M4 12h16M4 19h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden absolute top-16 left-0 w-full bg-white/95 dark:bg-[#050810]/95 border-b border-slate-200 dark:border-white/10 p-6 flex flex-col gap-4 md:hidden backdrop-blur-xl transition-colors">
+            <a href="#about" class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-white">О нас</a>
+            <a href="#services" class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-white">Услуги</a>
+            <a href="#membership" class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-white">Членство</a>
+            <a href="#news" class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-white">Новости</a>
+            <a href="#contacts" class="text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-white">Контакты</a>
+        </div>
+    </header>
+
+    <main class="">
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6 overflow-hidden">
+            <div class="max-w-4xl mx-auto text-center space-y-8 relative z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-[#00BCD4] text-xs font-medium tracking-wide backdrop-blur-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:sparkles"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"></path><circle cx="4" cy="20" r="2"></circle></g></svg>
+                    Оборот рынка КР: 587 млрд сомов
+                </div>
+
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-slate-900 dark:text-white leading-[1.1] drop-shadow-sm dark:drop-shadow-2xl">
+                    Формируем будущее <br>
+                    <span class="text-gradient-cyan">крипто-индустрии</span> Кыргызстана
+                </h1>
+
+                <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed font-light">
+                    Объединяем лидеров рынка виртуальных активов для создания безопасной, прозрачной и инновационной экосистемы. Обучение, комплаенс и защита интересов.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4 items-center justify-center">
+                    <style>
+                        @property --gradient-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+                        @property --gradient-angle-offset { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+                        @property --gradient-percent { syntax: "<percentage>"; initial-value: 20%; inherits: false; }
+                        @property --gradient-shine { syntax: "<color>"; initial-value: #00BCD4; inherits: false; }
+                        
+                        .shiny-cta {
+                            --gradient-angle: 0deg;
+                            --gradient-angle-offset: 0deg;
+                            --gradient-percent: 20%;
+                            --gradient-shine: #00BCD4;
+                            position: relative;
+                            overflow: hidden;
+                            border-radius: 9999px;
+                            padding: 0.875rem 2.5rem;
+                            font-size: 0.875rem;
+                            line-height: 1.5;
+                            font-weight: 500;
+                            color: #ffffff;
+                            background: linear-gradient(#0F172A, #0F172A) padding-box, 
+                                        conic-gradient(from calc(var(--gradient-angle) - var(--gradient-angle-offset)), 
+                                        transparent 0%, 
+                                        #1A237E 10%, 
+                                        var(--gradient-shine) 20%, 
+                                        #1A237E 30%, 
+                                        transparent 40%, 
+                                        transparent 100%) border-box;
+                            border: 1px solid transparent;
+                            box-shadow: 0 4px 20px rgba(0, 188, 212, 0.3);
+                            outline: none;
+                            transition: transform 0.2s;
+                            cursor: pointer;
+                            isolation: isolate;
+                            text-decoration: none;
+                            display: flex;
+                            align-items: center;
+                            gap: 0.5rem;
+                            animation: border-spin 3s linear infinite;
+                        }
+
+                        /* Dark mode specifics for the button handled by CSS vars if needed, but this button looks good dark always */
+                        
+                        @keyframes border-spin { to { --gradient-angle: 360deg; } }
+                        
+                        .shiny-cta:hover { transform: scale(1.02); --gradient-shine: #4DD0E1; }
+                        .shiny-cta:active { transform: scale(0.96); }
+                        
+                        .btn-secondary-glass {
+                            position: relative;
+                            padding: 0.875rem 2.5rem;
+                            border-radius: 9999px;
+                            font-size: 0.875rem;
+                            font-weight: 500;
+                            color: var(--text-heading);
+                            background: var(--glass-card-bg);
+                            border: 1px solid var(--border-color);
+                            backdrop-filter: blur(4px);
+                            transition: all 0.2s;
+                            overflow: hidden;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                        }
+                        .btn-secondary-glass:hover {
+                            background: rgba(148, 163, 184, 0.1);
+                            border-color: rgba(148, 163, 184, 0.3);
+                            transform: translateY(-1px);
+                        }
+                        .dark .btn-secondary-glass {
+                            color: #e2e8f0;
+                            background: rgba(255, 255, 255, 0.05);
+                            border-color: rgba(255, 255, 255, 0.15);
+                        }
+                        .dark .btn-secondary-glass:hover {
+                            background: rgba(255, 255, 255, 0.1);
+                            color: #fff;
+                        }
+                    </style>
+
+                    <a href="#membership" class="shiny-cta group">
+                        <span class="relative z-10">Стать членом</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right relative z-10 transition-transform group-hover:translate-x-0.5"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </a>
+                    
+                    <a href="#services" class="btn-secondary-glass">
+                        Наши услуги
+                    </a>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pt-16 md:pt-24 border-t border-slate-200 dark:border-white/10 mt-16 backdrop-blur-[2px]">
+                    <div>
+                        <p class="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">40+</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">Членов Ассоциации</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">200+</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">Обученных специалистов</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">100%</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">Легальный статус</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">USDKG</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">Национальный стейблкоин</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Mission -->
+        <section id="about" class="py-24 border-y border-slate-200 dark:border-white/5 relative bg-white/40 dark:bg-[#050810]/40 backdrop-blur-sm transition-colors">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="space-y-6">
+                        <h2 class="text-3xl md:text-4xl font-semibold text-slate-900 dark:text-white tracking-tight">
+                            Единый голос <br>
+                            <span class="text-slate-400 dark:text-slate-500">профессионалов рынка</span>
+                        </h2>
+                        <div class="space-y-4 text-slate-600 dark:text-slate-300 font-light leading-relaxed">
+                            <p>
+                                Ассоциация (АУРВА) — это первая профессиональная организация в КР, объединяющая лицензированных операторов, майнинговые компании и блокчейн-разработчиков.
+                            </p>
+                            <p>
+                                С принятием закона "О виртуальных активах" и запуском государственной криптобиржи, мы обеспечиваем диалог между бизнесом и регулятором, помогая внедрять международные стандарты AML/KYC.
+                            </p>
+                        </div>
+                        <ul class="space-y-3 pt-4">
+                            <li class="flex items-start gap-3">
+                                <svg class="text-slate-900 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="20" data-stroke-width="1.5"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="m9 12l2 2l4-4"></path></g></svg>
+                                <span class="text-sm text-slate-600 dark:text-slate-300">Взаимодействие с Нацбанком и Госфиннадзором</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="text-slate-900 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="20" data-stroke-width="1.5"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="m9 12l2 2l4-4"></path></g></svg>
+                                <span class="text-sm text-slate-600 dark:text-slate-300">Разработка стандартов саморегулирования</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="text-slate-900 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:check-circle-2" data-width="20" data-stroke-width="1.5"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="m9 12l2 2l4-4"></path></g></svg>
+                                <span class="text-sm text-slate-600 dark:text-slate-300">Внедрение цифровых госуслуг на блокчейне</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Visual abstraction -->
+                    <div class="relative h-[400px] glass-card rounded-2xl p-8 flex flex-col justify-between overflow-hidden group">
+                        <!-- Blob (Dark/Light adjusted) -->
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-200/40 dark:bg-[#1A237E] rounded-full filter blur-[80px] opacity-40 dark:opacity-20 group-hover:opacity-60 dark:group-hover:opacity-40 transition-opacity"></div>
+                        
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-white/10 flex items-center justify-center mb-6 border border-slate-200 dark:border-white/20 backdrop-blur-md">
+                                <svg class="text-cyan-600 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:shield-check" data-width="24" data-stroke-width="1.5"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12l2 2l4-4"></path></g></svg>
+                            </div>
+                            <h3 class="text-2xl font-semibold text-slate-900 dark:text-white mb-2">Compliance First</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Мы создаем среду, где прозрачность является главным активом бизнеса.</p>
+                        </div>
+
+                        <div class="relative z-10 grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-lg bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:bg-white/80 dark:hover:bg-white/10 transition-colors">
+                                <p class="text-[#FFC107] text-xl font-medium">AML/KYC</p>
+                                <p class="text-xs text-slate-500">Стандарты</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-white/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:bg-white/80 dark:hover:bg-white/10 transition-colors">
+                                <p class="text-[#00BCD4] text-xl font-medium">24/7</p>
+                                <p class="text-xs text-slate-500">Поддержка</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="mb-16 md:flex justify-between items-end">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl md:text-4xl font-semibold text-slate-900 dark:text-white tracking-tight mb-4">Комплексная поддержка участников</h2>
+                    <p class="text-slate-600 dark:text-slate-300 font-light">Предоставляем инструменты и знания для легального ведения криптобизнеса в Кыргызстане.</p>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-2 text-[#00BCD4] hover:text-[#4DD0E1] text-sm font-medium transition-colors mt-4 md:mt-0">
+                    Все услуги <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:arrow-right" data-width="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"></path></svg>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="glass-card p-8 rounded-2xl group cursor-pointer relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#00BCD4]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative z-10">
+                        <svg class="text-slate-900 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="40" height="40" viewBox="0 0 24 24" data-icon="lucide:graduation-cap" data-width="40" data-stroke-width="1.5"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></g></svg>
+                        <h3 class="text-xl font-medium text-slate-900 dark:text-white mb-3 mt-4">Образование и сертификация</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 group-hover:text-slate-900 dark:group-hover:text-slate-300 transition-colors">
+                            Курсы для комплаенс-офицеров, юристов и бухгалтеров. Обучение стандартам ФАТФ и национальному законодательству.
+                        </p>
+                        <div class="flex items-center gap-2 text-xs font-medium text-slate-800 dark:text-white/70">
+                            <span>Подробнее</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:chevron-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card p-8 rounded-2xl group cursor-pointer relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#1A237E]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative z-10">
+                        <svg class="text-slate-900 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="40" height="40" viewBox="0 0 24 24" data-icon="lucide:scale" data-width="40" data-stroke-width="1.5"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v18m7-13l3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2a17 17 0 0 0 8 2h1M5 8l3 8a5 5 0 0 1-6 0zV7m2 14h10"></path></g></svg>
+                        <h3 class="text-xl font-medium text-slate-900 dark:text-white mb-3 mt-4">Правовая поддержка</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 group-hover:text-slate-900 dark:group-hover:text-slate-300 transition-colors">
+                            Консультации по получению лицензии ПУВА. Аудит внутренних политик и помощь в подготовке отчетности для регулятора.
+                        </p>
+                        <div class="flex items-center gap-2 text-xs font-medium text-slate-800 dark:text-white/70">
+                            <span>Подробнее</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:chevron-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card p-8 rounded-2xl group cursor-pointer relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#FFC107]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative z-10">
+                        <svg class="text-slate-900 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="40" height="40" viewBox="0 0 24 24" data-icon="lucide:network" data-width="40" data-stroke-width="1.5"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="6" height="6" x="16" y="16" rx="1"></rect><rect width="6" height="6" x="2" y="16" rx="1"></rect><rect width="6" height="6" x="9" y="2" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8"></path></g></svg>
+                        <h3 class="text-xl font-medium text-slate-900 dark:text-white mb-3 mt-4">Нетворкинг и события</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 group-hover:text-slate-900 dark:group-hover:text-slate-300 transition-colors">
+                            Доступ к закрытому сообществу, участие в Decentral Asia Forum, прямые контакты с партнерами и инвесторами.
+                        </p>
+                        <div class="flex items-center gap-2 text-xs font-medium text-slate-800 dark:text-white/70">
+                            <span>Подробнее</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:chevron-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Membership -->
+        <section id="membership" class="py-24 bg-slate-100/50 dark:bg-[#0A0E17]/60 backdrop-blur-md relative border-y border-slate-200 dark:border-white/5 transition-colors">
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-semibold text-slate-900 dark:text-white tracking-tight mb-4">Станьте частью Ассоциации</h2>
+                    <p class="text-slate-600 dark:text-slate-400 font-light">Выберите подходящий формат участия для развития вашего бизнеса.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Tier 1 -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col">
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-slate-900 dark:text-white">Индивидуальное</h3>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-3xl font-semibold text-slate-900 dark:text-white">$500</span>
+                                <span class="text-sm text-slate-500">/ год</span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-4">Для экспертов, юристов и консультантов.</p>
+                        </div>
+                        <ul class="space-y-4 mb-8 flex-1">
+                            <li class="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300 font-light">
+                                <svg class="text-slate-800 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:check" data-width="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"></path></svg>
+                                Доступ к базе знаний
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300 font-light">
+                                <svg class="text-slate-800 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:check" data-width="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"></path></svg>
+                                Участие в митапах
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300 font-light">
+                                <svg class="text-slate-800 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:check" data-width="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"></path></svg>
+                                Рассылка новостей
+                            </li>
+                        </ul>
+                        <button class="w-full py-3 rounded-lg border border-slate-300 dark:border-white/10 text-slate-700 dark:text-white text-sm hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Подать заявку</button>
+                    </div>
+
+                    <!-- Tier 2 (Featured) -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col border-[#FFC107]/30 bg-[#FFC107]/5 relative">
+                        <div class="absolute top-0 right-0 px-3 py-1 bg-[#FFC107] text-[#050810] text-[10px] font-bold uppercase tracking-wider rounded-bl-lg">
+                            Популярное
+                        </div>
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-slate-900 dark:text-white text-gradient-gold">Корпоративное</h3>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-3xl font-semibold text-slate-900 dark:text-white">$5,000</span>
+                                <span class="text-sm text-slate-500">/ год</span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-4">Для криптобирж, обменников и майнеров.</p>
+                        </div>
+                        <ul class="space-y-4 mb-8 flex-1">
+                            <li class="flex items-start gap-3 text-sm text-slate-800 dark:text-white font-light">
+                                <svg class="text-slate-900 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:check" data-width="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"></path></svg>
+                                Право голоса в Ассоциации
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-800 dark:text-white font-light">
+                                <svg class="text-slate-900 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:check" data-width="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"></path></svg>
+                                Прямой диалог с регулятором
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-800 dark:text-white font-light">
+                                <svg class="text-slate-900 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:check" data-width="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"></path></svg>
+                                Скидки на обучение до 50%
+                            </li>
+                            
+                        </ul>
+                        <button class="w-full py-3 rounded-lg bg-[#FFC107] text-[#050810] font-medium text-sm hover:bg-[#FFD54F] transition-colors shadow-lg shadow-[#FFC107]/20">Стать партнером</button>
+                    </div>
+
+                    <!-- Tier 3 -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col">
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-slate-900 dark:text-white">Ассоциированное</h3>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-3xl font-semibold text-slate-900 dark:text-white">$2,000</span>
+                                <span class="text-sm text-slate-500">/ год</span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-4">Для стартапов и смежных индустрий.</p>
+                        </div>
+                        <ul class="space-y-4 mb-8 flex-1">
+                            <li class="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300 font-light">
+                                <svg class="text-slate-800 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:check" data-width="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"></path></svg>
+                                Участие в рабочих группах
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300 font-light">
+                                <svg class="text-slate-800 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:check" data-width="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"></path></svg>
+                                Консультации по лицензированию
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300 font-light">
+                                <svg class="text-slate-800 dark:text-white" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="16" height="16" viewBox="0 0 24 24" data-icon="lucide:check" data-width="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 6L9 17l-5-5"></path></svg>
+                                Доступ к аналитике рынка
+                            </li>
+                        </ul>
+                        <button class="w-full py-3 rounded-lg border border-slate-300 dark:border-white/10 text-slate-700 dark:text-white text-sm hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Подать заявку</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News & Events -->
+        <section id="news" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">Новости и события</h2>
+                <div class="flex gap-2">
+                    <button class="p-2 rounded-full border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:arrow-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m12 19l-7-7l7-7m7 7H5"></path></svg>
+                    </button>
+                    <button class="p-2 rounded-full border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:arrow-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <article class="group cursor-pointer glass-card p-4 rounded-2xl hover:bg-white/80 dark:hover:bg-white/5 transition-colors border-0">
+                    <div class="aspect-video w-full rounded-xl bg-slate-200 dark:bg-slate-800 mb-4 overflow-hidden relative">
+                         <!-- Placeholder Abstract Image -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-[#1A237E] to-[#050810] opacity-80"></div>
+                        <div class="absolute bottom-4 left-4 px-2 py-1 bg-[#00BCD4]/20 border border-[#00BCD4]/30 text-[#00BCD4] text-[10px] font-bold uppercase rounded backdrop-blur-md">
+                            Законодательство
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2">15 Сентября 2025</p>
+                    <h3 class="text-lg font-medium text-slate-900 dark:text-white group-hover:text-[#00BCD4] transition-colors mb-2">
+                        Принят новый пакет поправок в закон "О виртуальных активах"
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 font-light line-clamp-2">
+                        Жогорку Кенеш утвердил новые требования к уставному капиталу криптобирж и процедурам AML.
+                    </p>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="group cursor-pointer glass-card p-4 rounded-2xl hover:bg-white/80 dark:hover:bg-white/5 transition-colors border-0">
+                    <div class="aspect-video w-full rounded-xl bg-slate-200 dark:bg-slate-800 mb-4 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-[#1A237E] to-[#050810] opacity-80"></div>
+                        <div class="absolute bottom-4 left-4 px-2 py-1 bg-[#FFC107]/20 border border-[#FFC107]/30 text-[#FFC107] text-[10px] font-bold uppercase rounded backdrop-blur-md">
+                            Мероприятие
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2">01 Октября 2025</p>
+                    <h3 class="text-lg font-medium text-slate-900 dark:text-white group-hover:text-[#00BCD4] transition-colors mb-2">
+                        Decentral Asia Forum 2025: Итоги
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 font-light line-clamp-2">
+                        Более 500 участников обсудили перспективы внедрения национального стейблкоина USDKG.
+                    </p>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="group cursor-pointer glass-card p-4 rounded-2xl hover:bg-white/80 dark:hover:bg-white/5 transition-colors border-0">
+                    <div class="aspect-video w-full rounded-xl bg-slate-200 dark:bg-slate-800 mb-4 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-[#1A237E] to-[#050810] opacity-80"></div>
+                        <div class="absolute bottom-4 left-4 px-2 py-1 bg-white/10 border border-white/20 text-white text-[10px] font-bold uppercase rounded backdrop-blur-md">
+                            Образование
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-2">28 Сентября 2025</p>
+                    <h3 class="text-lg font-medium text-slate-900 dark:text-white group-hover:text-[#00BCD4] transition-colors mb-2">
+                        Старт курса "AML/KYC для криптообменников"
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 font-light line-clamp-2">
+                        Открыт набор на 5-й поток сертификационной программы для сотрудников ПУВА.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact CTA -->
+        <section id="contacts" class="py-24 px-6 relative overflow-hidden">
+            <div class="max-w-4xl mx-auto glass-card rounded-3xl p-8 md:p-12 text-center relative z-10 border border-slate-200 dark:border-[#00BCD4]/20 bg-white/60 dark:bg-[#050810]/60 backdrop-blur-xl transition-colors">
+                <h2 class="text-3xl md:text-4xl font-semibold text-slate-900 dark:text-white tracking-tight mb-6">Остались вопросы?</h2>
+                <p class="text-slate-600 dark:text-slate-300 font-light mb-8 max-w-lg mx-auto">
+                    Свяжитесь с нами для консультации по вопросам членства или регулирования. Наш AI-ассистент также готов помочь 24/7.
+                </p>
+                
+                <form class="max-w-md mx-auto space-y-4 text-left">
+                    <div>
+                        <label class="sr-only">Email</label>
+                        <input type="email" placeholder="Ваш email" class="w-full bg-white/50 dark:bg-[#050810]/50 border border-slate-300 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#00BCD4] transition-colors font-light backdrop-blur-sm">
+                    </div>
+                    <div>
+                        <label class="sr-only">Сообщение</label>
+                        <textarea rows="3" placeholder="Ваш вопрос" class="w-full bg-white/50 dark:bg-[#050810]/50 border border-slate-300 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#00BCD4] transition-colors font-light backdrop-blur-sm"></textarea>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" id="terms" class="custom-checkbox">
+                        <label for="terms" class="text-xs text-slate-500 dark:text-slate-400">Я согласен с политикой конфиденциальности</label>
+                    </div>
+                    <button class="w-full bg-slate-900 dark:bg-white text-white dark:text-[#050810] font-medium py-3 rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors shadow-lg shadow-slate-900/10">
+                        Отправить
+                    </button>
+                </form>
+
+                <div class="mt-12 pt-8 border-t border-slate-200 dark:border-white/10 flex flex-wrap justify-center gap-8 text-sm text-slate-500 dark:text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:map-pin"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></g></svg>
+                        г. Бишкек, ул. Токтогула, 132
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:mail"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></g></svg>
+                        aurva.kg@gmail.com
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:phone"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"></path></svg>
+                        +996 550 99 90 10
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#020408]/90 backdrop-blur-md pt-16 pb-8 transition-colors">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-2 md:col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <div class="w-6 h-6 rounded bg-gradient-to-br from-[#1A237E] to-[#00BCD4] flex items-center justify-center text-white text-xs font-bold">A</div>
+                        <span class="font-semibold text-slate-900 dark:text-white tracking-tight">АУРВА</span>
+                    </a>
+                    <p class="text-xs text-slate-500 leading-relaxed font-light">
+                        Профессиональная ассоциация участников рынка виртуальных активов Кыргызской Республики.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-slate-900 dark:text-white mb-4">Ассоциация</h4>
+                    <ul class="space-y-3 text-xs text-slate-500 font-light">
+                        <li><a href="#" class="hover:text-[#00BCD4] transition-colors">О нас</a></li>
+                        <li><a href="#" class="hover:text-[#00BCD4] transition-colors">Команда</a></li>
+                        <li><a href="#" class="hover:text-[#00BCD4] transition-colors">Устав</a></li>
+                        
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-slate-900 dark:text-white mb-4">Ресурсы</h4>
+                    <ul class="space-y-3 text-xs text-slate-500 font-light">
+                        <li><a href="#" class="hover:text-[#00BCD4] transition-colors">Законодательство</a></li>
+                        <li><a href="#" class="hover:text-[#00BCD4] transition-colors">База знаний AML</a></li>
+                        <li><a href="#" class="hover:text-[#00BCD4] transition-colors">Новости</a></li>
+                        
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-slate-900 dark:text-white mb-4">Социальные сети</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-slate-400 hover:text-cyan-600 dark:hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:linkedin" data-width="20"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2a2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6M2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></g></svg></a>
+                        <a href="#" class="text-slate-400 hover:text-cyan-600 dark:hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:facebook" data-width="20"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                        <a href="#" class="text-slate-400 hover:text-cyan-600 dark:hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:instagram" data-width="20"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8A4 4 0 0 1 16 11.37m1.5-4.87h.01"></path></g></svg></a>
+                        <a href="#" class="text-slate-400 hover:text-cyan-600 dark:hover:text-white transition-colors"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:send" data-width="20"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zm7.318-19.539l-10.94 10.939"></path></svg></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-200 dark:border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-slate-500 dark:text-slate-600 font-light">© 2025 АУРВА. Все права защищены.</p>
+                <div class="flex gap-6 text-xs text-slate-500 dark:text-slate-600 font-light">
+                    <a href="#" class="hover:text-slate-800 dark:hover:text-slate-400">Политика конфиденциальности</a>
+                    <a href="#" class="hover:text-slate-800 dark:hover:text-slate-400">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Bot Floating Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button class="w-14 h-14 rounded-full bg-[#1A237E]/90 dark:bg-[#1A237E]/80 backdrop-blur-md text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform border border-white/10 btn-glow">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24" data-icon="lucide:message-square" data-width="24" data-stroke-width="1.5"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg>
+        </button>
+    </div>
+
+    <!-- Theme Logic & Unicorn Studio Script -->
+    <script>
+        // Check local storage or system preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+    <script type="text/javascript">
+      !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.33/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+    </script>
+
+
+</body></html>
